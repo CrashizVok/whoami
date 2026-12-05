@@ -4,7 +4,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<title>QACCP Keys - Lab - CrashiZ</title>
-		<meta name="description" content="QACCP mechanism demo." />
+		<meta name="description" content="QACCP key lifecycle and mechanism demo." />
 		<link
 			rel="icon"
 			type="image/svg+xml"
@@ -39,7 +39,7 @@
 			html { scroll-behavior: smooth; }
 			body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
 			a { color: inherit; text-decoration: none; }
-			a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+			a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 			.wrap { max-width: var(--w); margin: 0 auto; padding: 0 20px; }
 			.label { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin: 0; }
 			nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }
@@ -58,17 +58,22 @@
 			.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
 			.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
 			.panel h2 { margin: 0 0 16px; font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+			.mode { display: flex; gap: 20px; margin: 0 0 20px; font: 400 14px var(--mono); }
+			.mode-btn { all: unset; cursor: pointer; color: var(--dim); padding-bottom: 6px; border-bottom: 1px solid transparent; }
+			.mode-btn.active { color: var(--text); border-color: var(--text); }
+			.mode-btn:hover { color: var(--text); }
+			[hidden] { display: none !important; }
 			.field { margin-bottom: 16px; }
 			.field:last-child { margin-bottom: 0; }
 			.field label { display: block; font: 400 12px/1.4 var(--mono); color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; text-transform: uppercase; }
-			input[type="number"], textarea {
+			input[type="text"], input[type="password"], input[type="number"], input[type="url"], textarea, select {
 				width: 100%; background: #0a0a0a; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
 				padding: 12px 14px; font: 400 14px/1.5 var(--mono); transition: border-color 0.2s;
 			}
-			textarea { min-height: 112px; resize: vertical; }
-			input:hover, textarea:hover { border-color: var(--dim); }
-			input:focus, textarea:focus { border-color: var(--muted); outline: none; }
-			.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+			textarea { min-height: 140px; resize: vertical; }
+			input:hover, textarea:hover, select:hover { border-color: var(--dim); }
+			input:focus, textarea:focus, select:focus { border-color: var(--muted); outline: none; }
+			.row2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 			.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
 			button {
 				appearance: none; border: 1px solid var(--border); background: transparent; color: var(--text);
@@ -81,18 +86,9 @@
 			.status { margin-top: 16px; font: 400 13px/1.6 var(--mono); color: var(--muted); min-height: 21px; white-space: pre-wrap; word-break: break-word; }
 			.status.err { color: var(--danger); }
 			.status.ok { color: var(--ok); }
-			.bits { display: flex; flex-wrap: wrap; gap: 2px; }
-			.bit { width: 14px; height: 18px; display: grid; place-items: center; font: 400 11px/1 var(--mono); color: var(--dim); border-radius: 2px; }
-			.bit.one { color: var(--text); }
-			.bit.changed { background: var(--accent); color: #000; }
-			.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font: 400 11px/1.4 var(--mono); color: var(--dim); }
-			.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
-			.legend .q { background: var(--dim); }
-			.legend .c { background: var(--accent); }
-			.result { width: 100%; min-height: 64px; background: #0a0a0a; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font: 400 13px/1.6 var(--mono); white-space: pre-wrap; word-break: break-word; }
-			.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; margin-top: 14px; font: 400 12px/1.5 var(--mono); color: var(--muted); }
-			.stats b { color: var(--text); font-weight: 500; }
-			.note { margin-top: 24px; padding: 16px 0 0; border-top: 1px solid var(--border); color: var(--dim); font: 400 12px/1.7 var(--mono); }
+			.result { width: 100%; min-height: 180px; background: #0a0a0a; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; font: 400 13px/1.6 var(--mono); resize: vertical; }
+			.meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font: 400 12px/1.4 var(--mono); color: var(--dim); }
+			.meta span { color: var(--muted); }
 			footer { border-top: 1px solid var(--border); padding: 28px 0 44px; color: var(--dim); font-size: 13px; }
 			footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 			.reveal { transition: opacity 0.5s, transform 0.5s; }
@@ -103,7 +99,7 @@
 				.js .reveal.pre { opacity: 1; transform: none; }
 			}
 			@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-			@media (max-width: 640px) { .row3 { grid-template-columns: 1fr; } .links { gap: 14px; } }
+			@media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } .links { gap: 14px; } }
 		</style>
 	</head>
 	<body>
@@ -116,223 +112,259 @@
 				</div>
 			</div>
 		</nav>
-		<header class="hero">
-			<div class="wrap">
+
+		<main class="wrap">
+			<div class="hero reveal pre">
 				<h1 class="pixel">QACCP Keys</h1>
 				<p class="lead">
-					<b>How the mechanism works.</b> A message is XORed into a random bit stream at positions chosen by a key.
-					Every other bit stays random. <a href="qaccp.html">Stego demo →</a>
+					<b>Key lifecycle.</b> A message is encoded into a random bit stream with a key.
+					The backend performs the operation. <a href="qaccp.html">Stego demo →</a>
 				</p>
 			</div>
-		</header>
-		<section>
-			<div class="wrap">
+
+			<section class="reveal pre">
 				<p class="label">Key lifecycle</p>
+				<p style="max-width: 68ch; color: var(--muted); line-height: 1.7; margin: 0 0 24px;">
+					The sender starts with a random bit stream. The key chooses positions in that stream.
+					At each chosen position, one message bit is XORed with the stream bit. Everywhere else
+					the stream stays the same. The receiver needs the same stream and the same positions
+					to reverse it. The backend performs the encode and decode, so the algorithm does not
+					run in this page.
+				</p>
 				<div class="grid">
-					<div class="panel reveal">
+					<div class="panel">
 						<h2>Input</h2>
+
+						<div class="mode" role="tablist" aria-label="Mode">
+							<button type="button" class="mode-btn active" data-mode="encode" role="tab" aria-selected="true">Encode</button>
+							<button type="button" class="mode-btn" data-mode="decode" role="tab" aria-selected="false">Decode</button>
+						</div>
+
 						<div class="field">
-							<label for="msg">Message</label>
-							<textarea id="msg" placeholder="Type a short message"></textarea>
+							<label for="endpoint">Backend</label>
+							<input id="endpoint" type="url" value="https://qaccp.zerohook.org" placeholder="https://qaccp.zerohook.org" spellcheck="false" />
 						</div>
-						<div class="row3">
+
+						<div class="field">
+							<label for="key">Key</label>
+							<input id="key" type="password" placeholder="Key" autocomplete="off" spellcheck="false" />
+						</div>
+
+						<div class="field" id="messageField">
+							<label for="message">Message</label>
+							<textarea id="message" placeholder="Text to encode"></textarea>
+						</div>
+
+						<div class="field" id="payloadField" hidden>
+							<label for="payload">Payload</label>
+							<textarea id="payload" placeholder="Payload to decode"></textarea>
+						</div>
+
+						<div class="row2">
 							<div class="field">
-								<label for="n">Total bits N</label>
-								<input id="n" type="number" min="8" max="1024" step="8" value="256" />
+								<label for="dust">Dust ratio</label>
+								<input id="dust" type="number" min="2" max="16" value="4" />
 							</div>
 							<div class="field">
-								<label for="k">Message bits K</label>
-								<input id="k" type="number" min="1" max="256" value="32" />
+								<label for="session">Session</label>
+								<input id="session" type="number" min="0" value="0" />
 							</div>
 							<div class="field">
-								<label>Dust ratio</label>
-								<div class="status" id="dust" style="margin-top: 0">0.125</div>
+								<label for="format">Format</label>
+								<select id="format">
+									<option value="base64" selected>base64</option>
+									<option value="hex">hex</option>
+								</select>
 							</div>
 						</div>
+						<div class="field" style="margin-top:16px;">
+							<label for="includeMeta">Response meta</label>
+							<select id="includeMeta">
+								<option value="true" selected>include</option>
+								<option value="false">omit</option>
+							</select>
+						</div>
+
 						<div class="actions">
-							<button class="primary" id="encode">Encode</button>
-							<button id="decode">Decode</button>
-							<button id="reset">Reset</button>
+							<button class="primary" id="encodeBtn" type="button">Encode</button>
+							<button class="primary" id="decodeBtn" type="button" hidden>Decode</button>
+							<button id="clearBtn" type="button">Clear</button>
 						</div>
-						<div class="status" id="status" role="status"></div>
+
+						<div id="status" class="status" aria-live="polite"></div>
 					</div>
-					<div class="panel reveal">
-						<h2>Streams</h2>
-						<div class="field">
-							<label>Carrier Q</label>
-							<div class="bits" id="qbits"></div>
-							<div class="legend">
-								<span><i class="q"></i>0</span>
-								<span><i style="background: var(--text)"></i>1</span>
-								<span><i class="c"></i>message position</span>
-							</div>
+
+					<div class="panel">
+						<h2>Output</h2>
+						<textarea id="result" class="result" readonly placeholder="Response will appear here"></textarea>
+						<div class="actions">
+							<button id="copyBtn" type="button">Copy result</button>
+							<button id="usePayloadBtn" type="button">Use as payload</button>
 						</div>
-						<div class="field">
-							<label>Sent S</label>
-							<div class="bits" id="sbits"></div>
-						</div>
-						<div class="field">
-							<label>Decoded</label>
-							<div class="result" id="out">Nothing yet.</div>
-						</div>
-						<div class="stats" id="stats"></div>
+						<div class="meta" id="meta"></div>
 					</div>
 				</div>
-				<p class="note">The demo uses the browser CSPRNG for Q. The protocol calls for a QRNG source. The receiver needs the same Q and the same position key. If Q is public, anyone can subtract it and see the changed bits. That is the open problem in v0.1.</p>
-			</div>
-		</section>
+			</section>
+		</main>
+
 		<footer>
-			<div class="wrap">
-				<span>© 2026 CrashiZ</span>
-				<span><a href="https://github.com/CrashizVok">github.com/CrashizVok</a></span>
-			</div>
+			<div class="wrap"><span>© 2026 CrashiZ</span><span>github.com/CrashizVok</span></div>
 		</footer>
+
 		<script>
-			const $ = (id) => document.getElementById(id);
-			const enc = new TextEncoder();
-			const dec = new TextDecoder();
-			let state = null;
-
-			function toBits(bytes, n) {
-				const bits = new Uint8Array(n);
-				for (let i = 0; i < n; i++) bits[i] = (bytes[i >> 3] >> (7 - (i & 7))) & 1;
-				return bits;
-			}
-
-			function fromBits(bits) {
-				const bytes = new Uint8Array(Math.ceil(bits.length / 8));
-				for (let i = 0; i < bits.length; i++) if (bits[i]) bytes[i >> 3] |= 1 << (7 - (i & 7));
-				return bytes;
-			}
-
-			function randomBits(n) {
-				const bytes = new Uint8Array(Math.ceil(n / 8));
-				crypto.getRandomValues(bytes);
-				return toBits(bytes, n);
-			}
-
-			function randomPositions(n, k) {
-				const idx = Array.from({ length: n }, (_, i) => i);
-				for (let i = n - 1; i > 0; i--) {
-					const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
-					const t = idx[i];
-					idx[i] = idx[j];
-					idx[j] = t;
+			(function () {
+				document.documentElement.classList.add("js");
+				var els = document.querySelectorAll(".reveal");
+				if (!("IntersectionObserver" in window)) {
+					els.forEach(function (e) { e.classList.remove("pre"); });
+				} else {
+					var io = new IntersectionObserver(function (es) {
+						es.forEach(function (e) {
+							if (e.isIntersecting) {
+								e.target.classList.add("in");
+								io.unobserve(e.target);
+							}
+						});
+					}, { threshold: 0.1 });
+					els.forEach(function (e) { io.observe(e); });
+					setTimeout(function () { els.forEach(function (e) { e.classList.add("in"); }); }, 2500);
 				}
-				return idx.slice(0, k).sort((a, b) => a - b);
-			}
 
-			function readConfig() {
-				const n = parseInt($("n").value, 10);
-				const k = parseInt($("k").value, 10);
-				if (!Number.isInteger(n) || n < 8 || n > 1024) throw new Error("N must be 8 to 1024.");
-				if (!Number.isInteger(k) || k < 1 || k > 256 || k > n) throw new Error("K must be 1 to 256 and no more than N.");
-				return { n, k };
-			}
+				var endpoint = document.getElementById("endpoint");
+				var key = document.getElementById("key");
+				var message = document.getElementById("message");
+				var payload = document.getElementById("payload");
+				var dust = document.getElementById("dust");
+				var session = document.getElementById("session");
+				var format = document.getElementById("format");
+				var includeMeta = document.getElementById("includeMeta");
+				var status = document.getElementById("status");
+				var result = document.getElementById("result");
+				var meta = document.getElementById("meta");
+				var encodeBtn = document.getElementById("encodeBtn");
+				var decodeBtn = document.getElementById("decodeBtn");
+				var messageField = document.getElementById("messageField");
+				var payloadField = document.getElementById("payloadField");
+				var modeBtns = document.querySelectorAll(".mode-btn");
+				var currentMode = "encode";
 
-			function renderBits(el, bits, changed) {
-				const frag = document.createDocumentFragment();
-				for (let i = 0; i < bits.length; i++) {
-					const span = document.createElement("span");
-					span.className = "bit" + (bits[i] ? " one" : "") + (changed && changed[i] ? " changed" : "");
-					span.textContent = bits[i];
-					frag.appendChild(span);
+				function setMode(mode) {
+					currentMode = mode;
+					modeBtns.forEach(function (btn) {
+						var active = btn.getAttribute("data-mode") === mode;
+						btn.classList.toggle("active", active);
+						btn.setAttribute("aria-selected", active ? "true" : "false");
+					});
+					messageField.hidden = mode !== "encode";
+					payloadField.hidden = mode !== "decode";
+					encodeBtn.hidden = mode !== "encode";
+					decodeBtn.hidden = mode !== "decode";
+					setStatus("", "");
 				}
-				el.replaceChildren(frag);
-			}
+				modeBtns.forEach(function (btn) {
+					btn.addEventListener("click", function () { setMode(btn.getAttribute("data-mode")); });
+				});
 
-			function render() {
-				if (!state) {
-					$("qbits").replaceChildren();
-					$("sbits").replaceChildren();
-					$("out").textContent = "Nothing yet.";
-					$("stats").replaceChildren();
-					return;
+				function setStatus(text, kind) {
+					status.textContent = text || "";
+					status.className = "status" + (kind ? " " + kind : "");
 				}
-				const changed = new Uint8Array(state.n);
-				for (const p of state.pos) changed[p] = 1;
-				renderBits($("qbits"), state.q, null);
-				renderBits($("sbits"), state.s, changed);
-				$("out").textContent = state.decoded || "Encoded. Press Decode.";
-				const stats = [
-					["N", state.n],
-					["K", state.k],
-					["Dust ratio", (state.k / state.n).toFixed(3)],
-					["Changed bits", state.k],
-				];
-				$("stats").replaceChildren(...stats.map(([label, value]) => {
-					const div = document.createElement("div");
-					div.innerHTML = label + " <b>" + value + "</b>";
-					return div;
-				}));
-			}
 
-			$("encode").addEventListener("click", () => {
-				try {
-					const { n, k } = readConfig();
-					const message = $("msg").value;
-					if (!message) throw new Error("Type a message first.");
-					const raw = enc.encode(message);
-					if (raw.length * 8 > k) throw new Error("Message needs " + raw.length * 8 + " bits. Raise K or shorten it.");
-					const q = randomBits(n);
-					const pos = randomPositions(n, k);
-					const s = q.slice();
-					const m = toBits(raw, k);
-					for (let j = 0; j < k; j++) s[pos[j]] = m[j] ^ q[pos[j]];
-					state = { n, k, q, s, pos, decoded: "" };
-					$("status").className = "status ok";
-					$("status").textContent = "Encoded " + k + " message bits into " + n + " carrier bits.";
-					render();
-				} catch (err) {
-					$("status").className = "status err";
-					$("status").textContent = err.message;
+				function setMeta(obj) {
+					meta.innerHTML = "";
+					if (!obj || typeof obj !== "object") return;
+					Object.keys(obj).forEach(function (k) {
+						var item = document.createElement("div");
+						var label = document.createElement("span");
+						label.textContent = k + ": ";
+						item.appendChild(label);
+						item.appendChild(document.createTextNode(String(obj[k])));
+						meta.appendChild(item);
+					});
 				}
-			});
 
-			$("decode").addEventListener("click", () => {
-				if (!state) {
-					$("status").className = "status err";
-					$("status").textContent = "Encode a message first.";
-					return;
+				function endpointValue() {
+					var v = (endpoint.value || "").trim().replace(/\/+$/, "");
+					if (!v) throw new Error("Endpoint is required.");
+					return v;
 				}
-				const m = new Uint8Array(state.k);
-				for (let j = 0; j < state.k; j++) m[j] = state.s[state.pos[j]] ^ state.q[state.pos[j]];
-				state.decoded = dec.decode(fromBits(m)).replace(/\0+$/, "") || "(empty)";
-				$("status").className = "status ok";
-				$("status").textContent = "Decoded " + state.k + " bits with Q and the position key.";
-				render();
-			});
 
-			$("reset").addEventListener("click", () => {
-				state = null;
-				$("msg").value = "";
-				$("status").className = "status";
-				$("status").textContent = "";
-				render();
-			});
+				async function send(action) {
+					setStatus("Sending request...", "");
+					setMeta(null);
+					result.value = "";
+					encodeBtn.disabled = true;
+					decodeBtn.disabled = true;
+					try {
+						var url = endpointValue();
+						var body = {
+							action: action,
+							key: key.value || "",
+							dust_ratio: Number(dust.value || 4),
+							session: Number(session.value || 0),
+							format: format.value || "base64",
+							include_meta: includeMeta.value === "true"
+						};
+						if (action === "encode") body.message = message.value || "";
+						if (action === "decode") body.payload = payload.value || "";
 
-			function updateDust() {
-				const n = parseInt($("n").value, 10);
-				const k = parseInt($("k").value, 10);
-				$("dust").textContent = n > 0 && k >= 0 ? (k / n).toFixed(3) : "-";
-			}
-			$("n").addEventListener("input", updateDust);
-			$("k").addEventListener("input", updateDust);
-			updateDust();
+						var res = await fetch(url, {
+							method: "POST",
+							headers: { "Content-Type": "application/json" },
+							body: JSON.stringify(body)
+						});
+						var data;
+						try { data = await res.json(); } catch (e) { data = { ok: false, error: "Invalid response." }; }
 
-			document.documentElement.classList.add("js");
-			const io = new IntersectionObserver((entries) => {
-				for (const entry of entries) {
-					if (entry.isIntersecting) {
-						entry.target.classList.add("in");
-						io.unobserve(entry.target);
+						if (!res.ok || !data.ok) {
+							setStatus(data && data.error ? data.error : "Request failed.", "err");
+							result.value = JSON.stringify(data, null, 2);
+							return;
+						}
+
+						if (action === "encode") {
+							result.value = data.payload || "";
+							setStatus("Encode complete.", "ok");
+						} else {
+							result.value = data.message || "";
+							setStatus("Decode complete.", "ok");
+						}
+						setMeta(data.meta || null);
+					} catch (err) {
+						setStatus(err && err.message ? err.message : "Request failed.", "err");
+					} finally {
+						encodeBtn.disabled = false;
+						decodeBtn.disabled = false;
 					}
 				}
-			});
-			document.querySelectorAll(".reveal").forEach((el) => {
-				el.classList.add("pre");
-				io.observe(el);
-			});
+
+				encodeBtn.addEventListener("click", function () { send("encode"); });
+				decodeBtn.addEventListener("click", function () { send("decode"); });
+				document.getElementById("clearBtn").addEventListener("click", function () {
+					message.value = "";
+					payload.value = "";
+					result.value = "";
+					setMeta(null);
+					setStatus("Cleared.", "");
+				});
+				document.getElementById("copyBtn").addEventListener("click", async function () {
+					if (!result.value) return;
+					try {
+						await navigator.clipboard.writeText(result.value);
+						setStatus("Copied.", "ok");
+					} catch (e) {
+						result.select();
+						document.execCommand("copy");
+						setStatus("Copied.", "ok");
+					}
+				});
+				document.getElementById("usePayloadBtn").addEventListener("click", function () {
+					if (!result.value) return;
+					payload.value = result.value;
+					setMode("decode");
+					setStatus("Payload updated.", "ok");
+				});
+			})();
 		</script>
 	</body>
 </html>
