@@ -3,14 +3,19 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<title>QACCP | CrashiZ</title>
-		<meta name="description" content="QACCP key lifecycle demo. See how the mechanism works and encode or decode a message through the backend." />
+		<title>QACCP Keys - Lab - CrashiZ</title>
+		<meta name="description" content="QACCP mechanism demo." />
 		<link
 			rel="icon"
 			type="image/svg+xml"
 			href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%20color='%23ededed'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23000000'/%3E%3Cg%20transform='translate%284%2C3%29'%3E%3Cpath%20fill='currentColor'%20d='M%203%2C11%20Q%2012%2C3%2021%2C11%20L%2021%2C13%20Q%2012%2C5%203%2C13%20z'/%3E%3Cpath%20fill='currentColor'%20d='M%203%2C13%20Q%2012%2C21%2021%2C13%20L%2021%2C15%20Q%2012%2C23%203%2C15%20z'/%3E%3Cpath%20fill='currentColor'%20d='M%202.5%2C10.5%20L%201%2C9%20L%202%2C11.2%20z%20M%2021.5%2C10.5%20L%2023%2C9%20L%2022%2C11.2%20z%20M%202.5%2C15.5%20L%201%2C17%20L%202%2C14.8%20z%20M%2021.5%2C15.5%20L%2023%2C17%20L%2022%2C14.8%20z'/%3E%3Cg%20transform='translate%2812%2C12%29%20scale%280.58%29%20translate%28-12%2C-12%29'%3E%3Cpath%20fill='currentColor'%20fill-rule='evenodd'%20d='M%202.5%2C12%20C%202.5%2C7.5%207%2C5%2012%2C5%20C%2017%2C5%2021.5%2C7.5%2021.5%2C12%20C%2021.5%2C16.5%2017%2C19%2012%2C19%20C%207%2C19%202.5%2C16.5%202.5%2C12%20z%20M%2010.9%2C9.7%20A%201.1%2C1.1%200%200%201%2013.1%2C9.7%20v%204.6%20A%201.1%2C1.1%200%200%201%2010.9%2C14.3%20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"
 		/>
-		<link rel="stylesheet" href="fonts.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Press+Start+2P&display=swap"
+			rel="stylesheet"
+		/>
 		<style>
 			:root {
 				--bg: #000000;
@@ -22,8 +27,7 @@
 				--accent: #ffd426;
 				--danger: #ff6b6b;
 				--ok: #7ee787;
-				--sans:
-					"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+				--sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 				--mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 				--pixel: "Press Start 2P", ui-monospace, monospace;
 				--w: 1088px;
@@ -31,344 +35,75 @@
 				color-scheme: dark;
 				box-sizing: border-box;
 			}
-			*,
-			*::before,
-			*::after {
-				box-sizing: border-box;
+			*, *::before, *::after { box-sizing: border-box; }
+			html { scroll-behavior: smooth; }
+			body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+			a { color: inherit; text-decoration: none; }
+			a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+			.wrap { max-width: var(--w); margin: 0 auto; padding: 0 20px; }
+			.label { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin: 0; }
+			nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }
+			nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; max-width: 1280px; }
+			.back { font: 400 18px/1 var(--mono); color: var(--muted); display: grid; place-items: center; width: 32px; height: 32px; padding-bottom: 2px; border: 1px solid var(--border); border-radius: var(--radius); transition: border-color 0.2s, color 0.2s; }
+			.back:hover { color: var(--text); border-color: var(--dim); }
+			.links { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+			.links a:hover { color: var(--text); }
+			.hero { padding: 72px 0 40px; border-bottom: 1px solid var(--border); }
+			.pixel { font: 400 clamp(28px, 5vw, 48px)/1.25 var(--pixel); color: var(--text); margin: 0; text-shadow: 3px 3px 0 #000, 4px 4px 0 #454545, 7px 7px 0 #000, 8px 8px 0 #1f1f1f; }
+			.lead { margin: 20px 0 0; max-width: 68ch; color: var(--muted); font-size: 18px; line-height: 1.7; }
+			.lead b { color: var(--text); font-weight: 400; }
+			.lead a { color: var(--text); border-bottom: 1px solid var(--dim); }
+			.lead a:hover { border-color: var(--text); }
+			section { padding: 40px 0 72px; }
+			.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+			.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+			.panel h2 { margin: 0 0 16px; font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+			.field { margin-bottom: 16px; }
+			.field:last-child { margin-bottom: 0; }
+			.field label { display: block; font: 400 12px/1.4 var(--mono); color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; text-transform: uppercase; }
+			input[type="number"], textarea {
+				width: 100%; background: #0a0a0a; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
+				padding: 12px 14px; font: 400 14px/1.5 var(--mono); transition: border-color 0.2s;
 			}
-			html {
-				scroll-behavior: smooth;
-			}
-			body {
-				margin: 0;
-				background: var(--bg);
-				color: var(--text);
-				font: 400 16px/1.6 var(--sans);
-				-webkit-font-smoothing: antialiased;
-			}
-			a {
-				color: inherit;
-				text-decoration: none;
-			}
-			a:focus-visible,
-			button:focus-visible,
-			input:focus-visible,
-			textarea:focus-visible,
-			select:focus-visible {
-				outline: 2px solid var(--text);
-				outline-offset: 3px;
-			}
-			.wrap {
-				max-width: var(--w);
-				margin: 0 auto;
-				padding: 0 20px;
-			}
-			.label {
-				font: 500 12px/1 var(--mono);
-				letter-spacing: 0.08em;
-				text-transform: uppercase;
-				color: var(--text);
-				margin: 0;
-			}
-			nav {
-				position: sticky;
-				top: 0;
-				z-index: 5;
-				background: var(--bg);
-				border-bottom: 1px solid var(--border);
-			}
-			nav .wrap {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				height: 56px;
-				max-width: 1280px;
-			}
-			.back {
-				font: 400 18px/1 var(--mono);
-				color: var(--muted);
-				display: grid;
-				place-items: center;
-				width: 32px;
-				height: 32px;
-				padding-bottom: 2px;
-				border: 1px solid var(--border);
-				border-radius: var(--radius);
-				transition:
-					border-color 0.2s,
-					color 0.2s;
-			}
-			.back:hover {
-				color: var(--text);
-				border-color: var(--dim);
-			}
-			.links {
-				display: flex;
-				gap: 20px;
-				font-size: 14px;
-				color: var(--muted);
-			}
-			.links a:hover {
-				color: var(--text);
-			}
-			.hero {
-				padding: 72px 0 40px;
-				border-bottom: 1px solid var(--border);
-			}
-			.pixel {
-				font: 400 clamp(28px, 5vw, 48px)/1.25 var(--pixel);
-				color: var(--text);
-				margin: 0;
-				text-shadow:
-					3px 3px 0 #000,
-					4px 4px 0 #454545,
-					7px 7px 0 #000,
-					8px 8px 0 #1f1f1f;
-			}
-			.lead {
-				margin: 20px 0 0;
-				max-width: 68ch;
-				color: var(--muted);
-				font-size: 18px;
-				line-height: 1.7;
-			}
-			.lead b {
-				color: var(--text);
-				font-weight: 400;
-			}
-			.lead a {
-				color: var(--text);
-				border-bottom: 1px solid var(--dim);
-			}
-			.lead a:hover {
-				border-color: var(--text);
-			}
-			section {
-				padding: 40px 0 72px;
-			}
-			.grid {
-				display: grid;
-				grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-				gap: 24px;
-				margin-top: 24px;
-			}
-			.panel {
-				background: var(--surface);
-				border: 1px solid var(--border);
-				border-radius: var(--radius);
-				padding: 20px;
-			}
-			.panel h2 {
-				margin: 0 0 16px;
-				font: 500 12px/1 var(--mono);
-				letter-spacing: 0.08em;
-				text-transform: uppercase;
-				color: var(--muted);
-			}
-			.mode {
-				display: flex;
-				gap: 20px;
-				margin: 0 0 20px;
-				font: 400 14px var(--mono);
-			}
-			.mode-btn {
-				all: unset;
-				cursor: pointer;
-				color: var(--dim);
-				padding-bottom: 6px;
-				border-bottom: 1px solid transparent;
-			}
-			.mode-btn.active {
-				color: var(--text);
-				border-color: var(--text);
-			}
-			.mode-btn:hover {
-				color: var(--text);
-			}
-			[hidden] {
-				display: none !important;
-			}
-			.field {
-				margin-bottom: 16px;
-			}
-			.field:last-child {
-				margin-bottom: 0;
-			}
-			.field label {
-				display: block;
-				font: 400 12px/1.4 var(--mono);
-				color: var(--muted);
-				margin-bottom: 8px;
-				letter-spacing: 0.04em;
-				text-transform: uppercase;
-			}
-			input[type="text"],
-			input[type="password"],
-			input[type="number"],
-			input[type="url"],
-			textarea,
-			select {
-				width: 100%;
-				background: #0a0a0a;
-				color: var(--text);
-				border: 1px solid var(--border);
-				border-radius: var(--radius);
-				padding: 12px 14px;
-				font: 400 14px/1.5 var(--mono);
-				transition: border-color 0.2s;
-			}
-			textarea {
-				min-height: 140px;
-				resize: vertical;
-			}
-			input:hover,
-			textarea:hover,
-			select:hover {
-				border-color: var(--dim);
-			}
-			input:focus,
-			textarea:focus,
-			select:focus {
-				border-color: var(--muted);
-				outline: none;
-			}
-			.row2 {
-				display: grid;
-				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: 12px;
-			}
-			.actions {
-				display: flex;
-				gap: 12px;
-				flex-wrap: wrap;
-				margin-top: 20px;
-			}
+			textarea { min-height: 112px; resize: vertical; }
+			input:hover, textarea:hover { border-color: var(--dim); }
+			input:focus, textarea:focus { border-color: var(--muted); outline: none; }
+			.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+			.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
 			button {
-				appearance: none;
-				border: 1px solid var(--border);
-				background: transparent;
-				color: var(--text);
-				font: 500 14px/1 var(--mono);
-				padding: 12px 16px;
-				border-radius: var(--radius);
-				cursor: pointer;
-				transition:
-					border-color 0.2s,
-					color 0.2s,
-					background 0.2s;
+				appearance: none; border: 1px solid var(--border); background: transparent; color: var(--text);
+				font: 500 14px/1 var(--mono); padding: 12px 16px; border-radius: var(--radius); cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s;
 			}
-			button:hover {
-				border-color: var(--accent);
-				color: var(--accent);
-			}
-			button.primary {
-				background: var(--text);
-				color: #000;
-				border-color: var(--text);
-			}
-			button.primary:hover {
-				background: var(--accent);
-				border-color: var(--accent);
-				color: #000;
-			}
-			button:disabled {
-				opacity: 0.5;
-				cursor: not-allowed;
-			}
-			.status {
-				margin-top: 16px;
-				font: 400 13px/1.6 var(--mono);
-				color: var(--muted);
-				min-height: 21px;
-				white-space: pre-wrap;
-				word-break: break-word;
-			}
-			.status.err {
-				color: var(--danger);
-			}
-			.status.ok {
-				color: var(--ok);
-			}
-			.result {
-				width: 100%;
-				min-height: 180px;
-				background: #0a0a0a;
-				color: var(--text);
-				border: 1px solid var(--border);
-				border-radius: var(--radius);
-				padding: 14px;
-				font: 400 13px/1.6 var(--mono);
-				resize: vertical;
-			}
-			.meta {
-				display: flex;
-				gap: 16px;
-				flex-wrap: wrap;
-				margin-top: 14px;
-				font: 400 12px/1.4 var(--mono);
-				color: var(--dim);
-			}
-			.meta span {
-				color: var(--muted);
-			}
-			footer {
-				border-top: 1px solid var(--border);
-				padding: 28px 0 44px;
-				color: var(--dim);
-				font-size: 13px;
-			}
-			footer .wrap {
-				display: flex;
-				justify-content: space-between;
-				gap: 16px;
-				flex-wrap: wrap;
-			}
-			.reveal {
-				transition:
-					opacity 0.5s,
-					transform 0.5s;
-			}
-			.js .reveal.pre {
-				opacity: 0;
-				transform: translateY(8px);
-			}
-			.js .reveal.pre.in {
-				opacity: 1;
-				transform: none;
-			}
+			button:hover { border-color: var(--accent); color: var(--accent); }
+			button.primary { background: var(--text); color: #000; border-color: var(--text); }
+			button.primary:hover { background: var(--accent); border-color: var(--accent); color: #000; }
+			button:disabled { opacity: 0.5; cursor: not-allowed; }
+			.status { margin-top: 16px; font: 400 13px/1.6 var(--mono); color: var(--muted); min-height: 21px; white-space: pre-wrap; word-break: break-word; }
+			.status.err { color: var(--danger); }
+			.status.ok { color: var(--ok); }
+			.bits { display: flex; flex-wrap: wrap; gap: 2px; }
+			.bit { width: 14px; height: 18px; display: grid; place-items: center; font: 400 11px/1 var(--mono); color: var(--dim); border-radius: 2px; }
+			.bit.one { color: var(--text); }
+			.bit.changed { background: var(--accent); color: #000; }
+			.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font: 400 11px/1.4 var(--mono); color: var(--dim); }
+			.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+			.legend .q { background: var(--dim); }
+			.legend .c { background: var(--accent); }
+			.result { width: 100%; min-height: 64px; background: #0a0a0a; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font: 400 13px/1.6 var(--mono); white-space: pre-wrap; word-break: break-word; }
+			.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; margin-top: 14px; font: 400 12px/1.5 var(--mono); color: var(--muted); }
+			.stats b { color: var(--text); font-weight: 500; }
+			.note { margin-top: 24px; padding: 16px 0 0; border-top: 1px solid var(--border); color: var(--dim); font: 400 12px/1.7 var(--mono); }
+			footer { border-top: 1px solid var(--border); padding: 28px 0 44px; color: var(--dim); font-size: 13px; }
+			footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+			.reveal { transition: opacity 0.5s, transform 0.5s; }
+			.js .reveal.pre { opacity: 0; transform: translateY(8px); }
+			.js .reveal.pre.in { opacity: 1; transform: none; }
 			@media (prefers-reduced-motion: reduce) {
-				* {
-					transition: none !important;
-					animation: none !important;
-					scroll-behavior: auto !important;
-				}
-				.js .reveal.pre {
-					opacity: 1;
-					transform: none;
-				}
+				* { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+				.js .reveal.pre { opacity: 1; transform: none; }
 			}
-			@media (max-width: 900px) {
-				.grid {
-					grid-template-columns: 1fr;
-				}
-			}
-			@media (max-width: 640px) {
-				.row2 {
-					grid-template-columns: 1fr;
-				}
-				.links {
-					gap: 14px;
-				}
-			}
-
-		.bits { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 0; }
-		.bit { width: 22px; height: 28px; display: grid; place-items: center; border: 1px solid var(--border); color: var(--dim); font: 400 14px var(--mono); }
-		.bit.one { color: var(--text); }
-		.bit.changed { border-color: var(--accent); color: var(--accent); }
-		.legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 16px 0 0; font: 400 12px var(--mono); color: var(--dim); }
-		.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border: 1px solid var(--border); vertical-align: -1px; }
-		.legend .on::before { border-color: var(--accent); background: rgba(255, 212, 38, 0.15); }
-		.legend .off::before { background: var(--surface); }
+			@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+			@media (max-width: 640px) { .row3 { grid-template-columns: 1fr; } .links { gap: 14px; } }
 		</style>
 	</head>
 	<body>
@@ -377,339 +112,229 @@
 				<a class="back" href="index.html" aria-label="Back to home">←</a>
 				<div class="links">
 					<a href="qaccp.html">Stego demo</a>
-					<a
-						href="https://github.com/CrashizVok/QRNG-Anchored-Covert-Channel-Protocol-QACCP-/blob/main/PRIORITY.md"
-						target="_blank"
-						rel="noopener"
-						>Proof</a
-					>
+					<a href="https://github.com/CrashizVok/QRNG-Anchored-Covert-Channel-Protocol-QACCP-/blob/main/PRIORITY.md" target="_blank" rel="noopener">Proof</a>
 				</div>
 			</div>
 		</nav>
-
-		<main class="wrap">
-			<div class="hero reveal pre">
+		<header class="hero">
+			<div class="wrap">
 				<h1 class="pixel">QACCP Keys</h1>
 				<p class="lead">
-					<b>Key lifecycle.</b> A message is encoded into a random bit stream with a key.
-					The backend performs the operation. <a href="qaccp.html">Stego demo →</a>
+					<b>How the mechanism works.</b> A message is XORed into a random bit stream at positions chosen by a key.
+					Every other bit stays random. <a href="qaccp.html">Stego demo →</a>
 				</p>
 			</div>
-
-			<section class="reveal pre">
-				<p class="label">How it works</p>
-				<p style="max-width: 68ch; margin: 0; color: var(--muted); line-height: 1.7;">
-					The sender starts with a random bit stream Q. The key chooses positions in Q. At each chosen position, one message bit is XORed with the bit already there. Everywhere else, S stays equal to Q. The receiver needs the same Q and the same positions to reverse it.
-				</p>
-				<div class="field">
-					<label>Q</label>
-					<div class="bits" aria-label="Q bit stream"><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span></div>
-				</div>
-				<div class="field">
-					<label>S</label>
-					<div class="bits" aria-label="S bit stream with changed bits highlighted"><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one changed">1</span><span class="bit">0</span><span class="bit changed">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit changed">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit changed">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one changed">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one changed">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span></div>
-				</div>
-				<div class="legend">
-					<span class="on">changed by the message</span>
-					<span class="off">unchanged</span>
-				</div>
-				<p style="margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6;">
-					Example: message "o" (01101111) at positions 1, 4, 6, 7, 10, 13, 19, 24. Six bits of S differ from Q.
-				</p>
-			</section>
-
-			<section class="reveal pre">
-				<p class="label">Try it</p>
+		</header>
+		<section>
+			<div class="wrap">
+				<p class="label">Key lifecycle</p>
 				<div class="grid">
-					<div class="panel">
+					<div class="panel reveal">
 						<h2>Input</h2>
-
-						<div class="mode" role="tablist" aria-label="Mode">
-							<button
-								type="button"
-								class="mode-btn active"
-								data-mode="encode"
-								role="tab"
-								aria-selected="true"
-							>
-								Encode
-							</button>
-							<button
-								type="button"
-								class="mode-btn"
-								data-mode="decode"
-								role="tab"
-								aria-selected="false"
-							>
-								Decode
-							</button>
-						</div>
-
 						<div class="field">
-							<label for="endpoint">Backend</label>
-							<input
-								id="endpoint"
-								type="url"
-								value="https://qaccp.zerohook.org"
-								placeholder="https://qaccp.zerohook.org"
-								spellcheck="false"
-							/>
+							<label for="msg">Message</label>
+							<textarea id="msg" placeholder="Type a short message"></textarea>
 						</div>
-
 						<div class="field">
 							<label for="key">Key</label>
-							<input
-								id="key"
-								type="password"
-								placeholder="Key"
-								autocomplete="off"
-								spellcheck="false"
-							/>
+							<input id="key" type="password" placeholder="Key" autocomplete="off" spellcheck="false" />
 						</div>
-
-						<div class="field" id="messageField">
-							<label for="message">Message</label>
-							<textarea id="message" placeholder="Text to encode"></textarea>
+						<div class="field">
+							<label for="endpoint">Backend</label>
+							<input id="endpoint" type="url" value="https://qaccp.zerohook.org" spellcheck="false" />
 						</div>
-
-						<div class="field" id="payloadField" hidden>
-							<label for="payload">Payload</label>
-							<textarea id="payload" placeholder="Payload to decode"></textarea>
-						</div>
-
-						<div class="row2">
+						<div class="row3">
 							<div class="field">
-								<label for="dust">Dust ratio</label>
-								<input id="dust" type="number" min="2" max="16" value="4" />
+								<label for="n">Total bits N</label>
+								<input id="n" type="number" min="8" max="1024" step="8" value="256" />
 							</div>
 							<div class="field">
-								<label for="session">Session</label>
-								<input id="session" type="number" min="0" value="0" />
+								<label for="k">Message bits K</label>
+								<input id="k" type="number" min="1" max="256" value="32" />
 							</div>
 							<div class="field">
-								<label for="format">Format</label>
-								<select id="format">
-									<option value="base64" selected>base64</option>
-									<option value="hex">hex</option>
-								</select>
+								<label>Dust ratio</label>
+								<div class="status" id="dust" style="margin-top: 0">0.125</div>
 							</div>
 						</div>
-						<div class="field" style="margin-top: 16px">
-							<label for="includeMeta">Response meta</label>
-							<select id="includeMeta">
-								<option value="true" selected>include</option>
-								<option value="false">omit</option>
-							</select>
-						</div>
-
 						<div class="actions">
-							<button class="primary" id="encodeBtn" type="button">Encode</button>
-							<button class="primary" id="decodeBtn" type="button" hidden>
-								Decode
-							</button>
-							<button id="clearBtn" type="button">Clear</button>
+							<button class="primary" id="encode">Encode</button>
+							<button id="decode">Decode</button>
+							<button id="reset">Reset</button>
 						</div>
-
-						<div id="status" class="status" aria-live="polite"></div>
+						<div class="status" id="status" role="status"></div>
 					</div>
-
-					<div class="panel">
-						<h2>Output</h2>
-						<textarea
-							id="result"
-							class="result"
-							readonly
-							placeholder="Response will appear here"
-						></textarea>
-						<div class="actions">
-							<button id="copyBtn" type="button">Copy result</button>
-							<button id="usePayloadBtn" type="button">Use as payload</button>
+					<div class="panel reveal">
+						<h2>Streams</h2>
+						<div class="field">
+							<label>Carrier Q</label>
+							<div class="bits" id="qbits"></div>
+							<div class="legend">
+								<span><i class="q"></i>0</span>
+								<span><i style="background: var(--text)"></i>1</span>
+								<span><i class="c"></i>message position</span>
+							</div>
 						</div>
-						<div class="meta" id="meta"></div>
+						<div class="field">
+							<label>Sent S</label>
+							<div class="bits" id="sbits"></div>
+						</div>
+						<div class="field">
+							<label>Decoded</label>
+							<div class="result" id="out">Nothing yet.</div>
+						</div>
+						<div class="stats" id="stats"></div>
 					</div>
 				</div>
-			</section>
-		</main>
-
+				<p class="note">The backend generates Q and performs the encode and decode. The browser only renders the returned streams.</p>
+			</div>
+		</section>
 		<footer>
-			<div class="wrap"><span>© 2026 CrashiZ</span><span>github.com/CrashizVok</span></div>
+			<div class="wrap">
+				<span>© 2026 CrashiZ</span>
+				<span><a href="https://github.com/CrashizVok">github.com/CrashizVok</a></span>
+			</div>
 		</footer>
-
 		<script>
-			(function () {
-				document.documentElement.classList.add("js");
-				var els = document.querySelectorAll(".reveal");
-				if (!("IntersectionObserver" in window)) {
-					els.forEach(function (e) {
-						e.classList.remove("pre");
+			const $ = (id) => document.getElementById(id);
+			let state = null;
+
+			function readConfig() {
+				const n = parseInt($("n").value, 10);
+				const k = parseInt($("k").value, 10);
+				if (!Number.isInteger(n) || n < 8 || n > 1024) throw new Error("N must be 8 to 1024.");
+				if (!Number.isInteger(k) || k < 1 || k > 256 || k > n) throw new Error("K must be 1 to 256 and no more than N.");
+				return { n, k };
+			}
+
+			function renderBits(el, bits, changed) {
+				const frag = document.createDocumentFragment();
+				for (let i = 0; i < bits.length; i++) {
+					const span = document.createElement("span");
+					const one = Number(bits[i]) === 1;
+					span.className = "bit" + (one ? " one" : "") + (changed && changed[i] ? " changed" : "");
+					span.textContent = one ? "1" : "0";
+					frag.appendChild(span);
+				}
+				el.replaceChildren(frag);
+			}
+
+			function render() {
+				if (!state) return;
+				const changed = new Uint8Array(state.n);
+				for (const p of state.pos) changed[p] = 1;
+				renderBits($("qbits"), state.q, null);
+				renderBits($("sbits"), state.s, changed);
+				$("out").textContent = state.decoded || "Encoded. Press Decode.";
+				$("stats").replaceChildren();
+				const stats = [
+					["N", state.n],
+					["K", state.k],
+					["Dust ratio", (state.k / state.n).toFixed(3)],
+					["Changed bits", state.pos.length],
+				];
+				for (const [label, value] of stats) {
+					const div = document.createElement("div");
+					div.innerHTML = "<span>" + label + "</span><b>" + value + "</b>";
+					$("stats").appendChild(div);
+				}
+			}
+
+			async function callBackend(payload) {
+				const endpoint = ($("endpoint").value || "").trim().replace(/\/+$/, "");
+				if (!endpoint) throw new Error("Backend URL is required.");
+				const res = await fetch(endpoint, {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify(payload),
+				});
+				let data;
+				try { data = await res.json(); } catch (e) { data = { ok: false, error: "Invalid response." }; }
+				if (!res.ok || !data.ok) throw new Error(data.error || "Request failed.");
+				return data;
+			}
+
+			$("encode").addEventListener("click", async () => {
+				try {
+					const { n, k } = readConfig();
+					const message = $("msg").value;
+					if (!message) throw new Error("Type a message first.");
+					const key = $("key").value;
+					if (!key) throw new Error("Enter a key.");
+					$("status").className = "status";
+					$("status").textContent = "Encoding...";
+					const data = await callBackend({ action: "demo", key, message, n, k });
+					state = {
+						n: data.n,
+						k: data.k,
+						q: data.q.split("").map(Number),
+						s: data.s.split("").map(Number),
+						pos: data.positions,
+						tag: data.tag,
+						decoded: "",
+					};
+					$("status").className = "status ok";
+					$("status").textContent = "Encoded " + data.k + " bits into " + data.n + " carrier bits.";
+					render();
+				} catch (err) {
+					$("status").className = "status err";
+					$("status").textContent = err.message;
+				}
+			});
+
+			$("decode").addEventListener("click", async () => {
+				if (!state) {
+					$("status").className = "status err";
+					$("status").textContent = "Encode a message first.";
+					return;
+				}
+				try {
+					const key = $("key").value;
+					if (!key) throw new Error("Enter the key used to encode.");
+					$("status").className = "status";
+					$("status").textContent = "Decoding...";
+					const data = await callBackend({
+						action: "demo_decode",
+						key,
+						q: state.q.join(""),
+						s: state.s.join(""),
+						positions: state.pos,
+						tag: state.tag,
 					});
-				} else {
-					var io = new IntersectionObserver(
-						function (es) {
-							es.forEach(function (e) {
-								if (e.isIntersecting) {
-									e.target.classList.add("in");
-									io.unobserve(e.target);
-								}
-							});
-						},
-						{ threshold: 0.1 },
-					);
-					els.forEach(function (e) {
-						io.observe(e);
-					});
-					setTimeout(function () {
-						els.forEach(function (e) {
-							e.classList.add("in");
-						});
-					}, 2500);
+					state.decoded = data.message || "(empty)";
+					$("status").className = "status ok";
+					$("status").textContent = "Decoded with the same Q and positions.";
+					render();
+				} catch (err) {
+					$("status").className = "status err";
+					$("status").textContent = err.message;
 				}
+			});
 
-				var endpoint = document.getElementById("endpoint");
-				var key = document.getElementById("key");
-				var message = document.getElementById("message");
-				var payload = document.getElementById("payload");
-				var dust = document.getElementById("dust");
-				var session = document.getElementById("session");
-				var format = document.getElementById("format");
-				var includeMeta = document.getElementById("includeMeta");
-				var status = document.getElementById("status");
-				var result = document.getElementById("result");
-				var meta = document.getElementById("meta");
-				var encodeBtn = document.getElementById("encodeBtn");
-				var decodeBtn = document.getElementById("decodeBtn");
-				var messageField = document.getElementById("messageField");
-				var payloadField = document.getElementById("payloadField");
-				var modeBtns = document.querySelectorAll(".mode-btn");
-				var currentMode = "encode";
+			$("reset").addEventListener("click", () => {
+				state = null;
+				$("msg").value = "";
+				$("qbits").replaceChildren();
+				$("sbits").replaceChildren();
+				$("out").textContent = "Nothing yet.";
+				$("stats").replaceChildren();
+				$("status").className = "status";
+				$("status").textContent = "";
+			});
 
-				function setMode(mode) {
-					currentMode = mode;
-					modeBtns.forEach(function (btn) {
-						var active = btn.getAttribute("data-mode") === mode;
-						btn.classList.toggle("active", active);
-						btn.setAttribute("aria-selected", active ? "true" : "false");
-					});
-					messageField.hidden = mode !== "encode";
-					payloadField.hidden = mode !== "decode";
-					encodeBtn.hidden = mode !== "encode";
-					decodeBtn.hidden = mode !== "decode";
-					setStatus("", "");
-				}
-				modeBtns.forEach(function (btn) {
-					btn.addEventListener("click", function () {
-						setMode(btn.getAttribute("data-mode"));
-					});
-				});
+			function updateDust() {
+				const n = parseInt($("n").value, 10);
+				const k = parseInt($("k").value, 10);
+				$("dust").textContent = Number.isFinite(n) && Number.isFinite(k) && n > 0 ? (k / n).toFixed(3) : "-";
+			}
+			$("n").addEventListener("input", updateDust);
+			$("k").addEventListener("input", updateDust);
+			updateDust();
 
-				function setStatus(text, kind) {
-					status.textContent = text || "";
-					status.className = "status" + (kind ? " " + kind : "");
-				}
-
-				function setMeta(obj) {
-					meta.innerHTML = "";
-					if (!obj || typeof obj !== "object") return;
-					Object.keys(obj).forEach(function (k) {
-						var item = document.createElement("div");
-						var label = document.createElement("span");
-						label.textContent = k + ": ";
-						item.appendChild(label);
-						item.appendChild(document.createTextNode(String(obj[k])));
-						meta.appendChild(item);
-					});
-				}
-
-				function endpointValue() {
-					var v = (endpoint.value || "").trim().replace(/\/+$/, "");
-					if (!v) throw new Error("Endpoint is required.");
-					return v;
-				}
-
-				async function send(action) {
-					setStatus("Sending request...", "");
-					setMeta(null);
-					result.value = "";
-					encodeBtn.disabled = true;
-					decodeBtn.disabled = true;
-					try {
-						var url = endpointValue();
-						var body = {
-							action: action,
-							key: key.value || "",
-							dust_ratio: Number(dust.value || 4),
-							session: Number(session.value || 0),
-							format: format.value || "base64",
-							include_meta: includeMeta.value === "true",
-						};
-						if (action === "encode") body.message = message.value || "";
-						if (action === "decode") body.payload = payload.value || "";
-
-						var res = await fetch(url, {
-							method: "POST",
-							headers: { "Content-Type": "application/json" },
-							body: JSON.stringify(body),
-						});
-						var data;
-						try {
-							data = await res.json();
-						} catch (e) {
-							data = { ok: false, error: "Invalid response." };
-						}
-
-						if (!res.ok || !data.ok) {
-							setStatus(data && data.error ? data.error : "Request failed.", "err");
-							result.value = JSON.stringify(data, null, 2);
-							return;
-						}
-
-						if (action === "encode") {
-							result.value = data.payload || "";
-							setStatus("Encode complete.", "ok");
-						} else {
-							result.value = data.message || "";
-							setStatus("Decode complete.", "ok");
-						}
-						setMeta(data.meta || null);
-					} catch (err) {
-						setStatus(err && err.message ? err.message : "Request failed.", "err");
-					} finally {
-						encodeBtn.disabled = false;
-						decodeBtn.disabled = false;
-					}
-				}
-
-				encodeBtn.addEventListener("click", function () {
-					send("encode");
-				});
-				decodeBtn.addEventListener("click", function () {
-					send("decode");
-				});
-				document.getElementById("clearBtn").addEventListener("click", function () {
-					message.value = "";
-					payload.value = "";
-					result.value = "";
-					setMeta(null);
-					setStatus("Cleared.", "");
-				});
-				document.getElementById("copyBtn").addEventListener("click", async function () {
-					if (!result.value) return;
-					try {
-						await navigator.clipboard.writeText(result.value);
-						setStatus("Copied.", "ok");
-					} catch (e) {
-						result.select();
-						document.execCommand("copy");
-						setStatus("Copied.", "ok");
-					}
-				});
-				document.getElementById("usePayloadBtn").addEventListener("click", function () {
-					if (!result.value) return;
-					payload.value = result.value;
-					setMode("decode");
-					setStatus("Payload updated.", "ok");
-				});
-			})();
+			const io = new IntersectionObserver((entries) => {
+				for (const entry of entries) if (entry.isIntersecting) entry.target.classList.add("in");
+			}, { threshold: 0.12 });
+			document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 		</script>
 	</body>
 </html>
