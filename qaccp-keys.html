@@ -3,8 +3,8 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<title>QACCP Keys · Lab · CrashiZ</title>
-		<meta name="description" content="QACCP key lifecycle demo: envelope encryption with AES-256-GCM and AES key wrapping." />
+		<title>QACCP Mechanism - Lab - CrashiZ</title>
+		<meta name="description" content="QACCP mechanism demo." />
 		<link
 			rel="icon"
 			type="image/svg+xml"
@@ -39,7 +39,7 @@
 			html { scroll-behavior: smooth; }
 			body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
 			a { color: inherit; text-decoration: none; }
-			a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+			a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 			.wrap { max-width: var(--w); margin: 0 auto; padding: 0 20px; }
 			.label { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin: 0; }
 			nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }
@@ -61,35 +61,38 @@
 			.field { margin-bottom: 16px; }
 			.field:last-child { margin-bottom: 0; }
 			.field label { display: block; font: 400 12px/1.4 var(--mono); color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; text-transform: uppercase; }
-			textarea {
+			input[type="number"], textarea {
 				width: 100%; background: #0a0a0a; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
-				padding: 12px 14px; font: 400 13px/1.6 var(--mono); resize: vertical; transition: border-color 0.2s;
+				padding: 12px 14px; font: 400 14px/1.5 var(--mono); transition: border-color 0.2s;
 			}
-			textarea:hover { border-color: var(--dim); }
-			textarea:focus { border-color: var(--muted); outline: none; }
-			textarea.result { min-height: 76px; }
+			textarea { min-height: 112px; resize: vertical; }
+			input:hover, textarea:hover { border-color: var(--dim); }
+			input:focus, textarea:focus { border-color: var(--muted); outline: none; }
+			.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 			.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
 			button {
 				appearance: none; border: 1px solid var(--border); background: transparent; color: var(--text);
 				font: 500 14px/1 var(--mono); padding: 12px 16px; border-radius: var(--radius); cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s;
 			}
-			button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+			button:hover { border-color: var(--accent); color: var(--accent); }
 			button.primary { background: var(--text); color: #000; border-color: var(--text); }
-			button.primary:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #000; }
-			button:disabled { opacity: 0.4; cursor: not-allowed; }
+			button.primary:hover { background: var(--accent); border-color: var(--accent); color: #000; }
+			button:disabled { opacity: 0.5; cursor: not-allowed; }
 			.status { margin-top: 16px; font: 400 13px/1.6 var(--mono); color: var(--muted); min-height: 21px; white-space: pre-wrap; word-break: break-word; }
 			.status.err { color: var(--danger); }
 			.status.ok { color: var(--ok); }
-			.keys { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; display: grid; gap: 10px; }
-			.keyrow { display: flex; justify-content: space-between; gap: 16px; font: 400 13px/1.5 var(--mono); }
-			.keyrow span { color: var(--dim); flex: 0 0 auto; }
-			.keyrow code { color: var(--muted); word-break: break-all; text-align: right; }
-			.meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font: 400 12px/1.4 var(--mono); color: var(--dim); }
-			.meta span { color: var(--muted); }
-			.audit { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; display: grid; gap: 6px; font: 400 12px/1.5 var(--mono); color: var(--muted); max-height: 220px; overflow: auto; }
-			.audit .t { color: var(--dim); margin-right: 8px; }
-			.audit .ok { color: var(--ok); }
-			.audit .err { color: var(--danger); }
+			.bits { display: flex; flex-wrap: wrap; gap: 2px; }
+			.bit { width: 14px; height: 18px; display: grid; place-items: center; font: 400 11px/1 var(--mono); color: var(--dim); border-radius: 2px; }
+			.bit.one { color: var(--text); }
+			.bit.changed { background: var(--accent); color: #000; }
+			.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font: 400 11px/1.4 var(--mono); color: var(--dim); }
+			.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+			.legend .q { background: var(--dim); }
+			.legend .c { background: var(--accent); }
+			.result { width: 100%; min-height: 64px; background: #0a0a0a; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font: 400 13px/1.6 var(--mono); white-space: pre-wrap; word-break: break-word; }
+			.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; margin-top: 14px; font: 400 12px/1.5 var(--mono); color: var(--muted); }
+			.stats b { color: var(--text); font-weight: 500; }
+			.note { margin-top: 24px; padding: 16px 0 0; border-top: 1px solid var(--border); color: var(--dim); font: 400 12px/1.7 var(--mono); }
 			footer { border-top: 1px solid var(--border); padding: 28px 0 44px; color: var(--dim); font-size: 13px; }
 			footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 			.reveal { transition: opacity 0.5s, transform 0.5s; }
@@ -100,7 +103,7 @@
 				.js .reveal.pre { opacity: 1; transform: none; }
 			}
 			@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-			@media (max-width: 640px) { .links { gap: 14px; } }
+			@media (max-width: 640px) { .row3 { grid-template-columns: 1fr; } .links { gap: 14px; } }
 		</style>
 	</head>
 	<body>
@@ -108,364 +111,228 @@
 			<div class="wrap">
 				<a class="back" href="index.html" aria-label="Back to home">←</a>
 				<div class="links">
-					<a href="qaccp.html">Stego demo</a>
+					<a href="qaccp.html">Transport demo</a>
 					<a href="https://github.com/CrashizVok/QRNG-Anchored-Covert-Channel-Protocol-QACCP-/blob/main/PRIORITY.md" target="_blank" rel="noopener">Proof</a>
 				</div>
 			</div>
 		</nav>
-
-		<main class="wrap">
-			<div class="hero reveal pre">
-				<h1 class="pixel">QACCP Keys</h1>
+		<header class="hero">
+			<div class="wrap">
+				<h1 class="pixel">QACCP</h1>
 				<p class="lead">
-					<b>Mode 1 · key lifecycle.</b> Envelope encryption in the browser: a master key
-					wraps a data key, the data key encrypts the message, and rotation re-wraps the
-					data key without touching the ciphertext. <a href="qaccp.html">Mode 2 · stego transport →</a>
+					<b>How the mechanism works.</b> A message is XORed into a QRNG bit stream at positions chosen by a key.
+					Every other bit stays random. <a href="qaccp.html">Transport demo →</a>
 				</p>
 			</div>
-
-			<section class="reveal pre">
-				<p class="label">Key lifecycle</p>
+		</header>
+		<section>
+			<div class="wrap">
+				<p class="label">Mechanism</p>
 				<div class="grid">
-					<div class="panel">
-						<h2>Envelope</h2>
-
+					<div class="panel reveal">
+						<h2>Input</h2>
 						<div class="field">
-							<label for="message">Message</label>
-							<textarea id="message" placeholder="Type a message to encrypt"></textarea>
+							<label for="msg">Message</label>
+							<textarea id="msg" placeholder="Type a short message"></textarea>
 						</div>
-
+						<div class="row3">
+							<div class="field">
+								<label for="n">Total bits N</label>
+								<input id="n" type="number" min="8" max="1024" step="8" value="256" />
+							</div>
+							<div class="field">
+								<label for="k">Message bits K</label>
+								<input id="k" type="number" min="1" max="256" value="32" />
+							</div>
+							<div class="field">
+								<label>Dust ratio</label>
+								<div class="status" id="dust" style="margin-top: 0">0.125</div>
+							</div>
+						</div>
 						<div class="actions">
-							<button class="primary" id="encryptBtn" type="button">Encrypt</button>
-							<button id="rotateBtn" type="button" disabled>Rotate master</button>
-							<button id="decryptBtn" type="button" disabled>Decrypt</button>
-							<button id="destroyBtn" type="button" disabled>Destroy keys</button>
-							<button id="resetBtn" type="button">Reset</button>
+							<button class="primary" id="encode">Encode</button>
+							<button id="decode">Decode</button>
+							<button id="reset">Reset</button>
 						</div>
-
-						<div id="status" class="status" aria-live="polite"></div>
-
-						<div class="keys">
-							<div class="keyrow"><span>Master fingerprint</span><code id="masterFp">not generated</code></div>
-							<div class="keyrow"><span>Data key fingerprint</span><code id="dataFp">not generated</code></div>
-						</div>
+						<div class="status" id="status" role="status"></div>
 					</div>
-
-					<div class="panel">
-						<h2>Ciphertext</h2>
-
+					<div class="panel reveal">
+						<h2>Streams</h2>
 						<div class="field">
-							<label for="wrapped">Wrapped data key</label>
-							<textarea id="wrapped" class="result" readonly placeholder="AES-KW output appears here"></textarea>
+							<label>Carrier Q</label>
+							<div class="bits" id="qbits"></div>
+							<div class="legend">
+								<span><i class="q"></i>0</span>
+								<span><i style="background: var(--text)"></i>1</span>
+								<span><i class="c"></i>message position</span>
+							</div>
 						</div>
-
 						<div class="field">
-							<label for="ciphertext">Ciphertext + tag</label>
-							<textarea id="ciphertext" class="result" readonly placeholder="AES-256-GCM output appears here"></textarea>
+							<label>Sent S</label>
+							<div class="bits" id="sbits"></div>
 						</div>
-
 						<div class="field">
-							<label for="plaintext">Decrypted</label>
-							<textarea id="plaintext" class="result" readonly placeholder="Plaintext appears here"></textarea>
+							<label>Decoded</label>
+							<div class="result" id="out">Nothing yet.</div>
 						</div>
-
-						<div class="meta" id="meta"></div>
-
-						<h2 style="margin-top:24px;">Audit</h2>
-						<div class="audit" id="audit" aria-live="polite"></div>
+						<div class="stats" id="stats"></div>
 					</div>
 				</div>
-			</section>
-		</main>
-
+				<p class="note">The receiver needs the same Q and the same position key. If Q is public, anyone can subtract it and see the changed bits. That is the open problem in v0.1.</p>
+			</div>
+		</section>
 		<footer>
-			<div class="wrap"><span>© 2026 CrashiZ</span><span>github.com/CrashizVok</span></div>
+			<div class="wrap">
+				<span>© 2026 CrashiZ</span>
+				<span><a href="https://github.com/CrashizVok">github.com/CrashizVok</a></span>
+			</div>
 		</footer>
-
 		<script>
-			(function () {
-				document.documentElement.classList.add("js");
-				var reveals = document.querySelectorAll(".reveal");
-				if (!("IntersectionObserver" in window)) {
-					reveals.forEach(function (e) { e.classList.remove("pre"); });
-				} else {
-					var io = new IntersectionObserver(function (entries) {
-						entries.forEach(function (entry) {
-							if (entry.isIntersecting) {
-								entry.target.classList.add("in");
-								io.unobserve(entry.target);
-							}
-						});
-					}, { threshold: 0.1 });
-					reveals.forEach(function (e) { io.observe(e); });
-					setTimeout(function () { reveals.forEach(function (e) { e.classList.add("in"); }); }, 2500);
+			const $ = (id) => document.getElementById(id);
+			const enc = new TextEncoder();
+			const dec = new TextDecoder();
+			let state = null;
+
+			function toBits(bytes, n) {
+				const bits = new Uint8Array(n);
+				for (let i = 0; i < n; i++) bits[i] = (bytes[i >> 3] >> (7 - (i & 7))) & 1;
+				return bits;
+			}
+
+			function fromBits(bits) {
+				const bytes = new Uint8Array(Math.ceil(bits.length / 8));
+				for (let i = 0; i < bits.length; i++) if (bits[i]) bytes[i >> 3] |= 1 << (7 - (i & 7));
+				return bytes;
+			}
+
+			function randomBits(n) {
+				const bytes = new Uint8Array(Math.ceil(n / 8));
+				crypto.getRandomValues(bytes);
+				return toBits(bytes, n);
+			}
+
+			function randomPositions(n, k) {
+				const idx = Array.from({ length: n }, (_, i) => i);
+				for (let i = n - 1; i > 0; i--) {
+					const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
+					const t = idx[i];
+					idx[i] = idx[j];
+					idx[j] = t;
 				}
+				return idx.slice(0, k).sort((a, b) => a - b);
+			}
 
-				var els = {
-					message: document.getElementById("message"),
-					encryptBtn: document.getElementById("encryptBtn"),
-					rotateBtn: document.getElementById("rotateBtn"),
-					decryptBtn: document.getElementById("decryptBtn"),
-					destroyBtn: document.getElementById("destroyBtn"),
-					resetBtn: document.getElementById("resetBtn"),
-					status: document.getElementById("status"),
-					masterFp: document.getElementById("masterFp"),
-					dataFp: document.getElementById("dataFp"),
-					wrapped: document.getElementById("wrapped"),
-					ciphertext: document.getElementById("ciphertext"),
-					plaintext: document.getElementById("plaintext"),
-					meta: document.getElementById("meta"),
-					audit: document.getElementById("audit")
-				};
+			function readConfig() {
+				const n = parseInt($("n").value, 10);
+				const k = parseInt($("k").value, 10);
+				if (!Number.isInteger(n) || n < 8 || n > 1024) throw new Error("N must be 8 to 1024.");
+				if (!Number.isInteger(k) || k < 1 || k > 256 || k > n) throw new Error("K must be 1 to 256 and no more than N.");
+				return { n, k };
+			}
 
-				var state = {
-					master: null,
-					dataKey: null,
-					wrapped: null,
-					iv: null,
-					ciphertext: null,
-					destroyed: false
-				};
-				var audit = [];
-				var enc = new TextEncoder();
-				var dec = new TextDecoder();
-
-				function setStatus(message, kind) {
-					els.status.textContent = message;
-					els.status.className = "status" + (kind ? " " + kind : "");
+			function renderBits(el, bits, changed) {
+				const frag = document.createDocumentFragment();
+				for (let i = 0; i < bits.length; i++) {
+					const span = document.createElement("span");
+					span.className = "bit" + (bits[i] ? " one" : "") + (changed && changed[i] ? " changed" : "");
+					span.textContent = bits[i];
+					frag.appendChild(span);
 				}
+				el.replaceChildren(frag);
+			}
 
-				function toB64(buffer) {
-					var bytes = new Uint8Array(buffer);
-					var binary = "";
-					for (var i = 0; i < bytes.length; i += 1) {
-						binary += String.fromCharCode(bytes[i]);
-					}
-					return btoa(binary);
+			function render() {
+				if (!state) {
+					$("qbits").replaceChildren();
+					$("sbits").replaceChildren();
+					$("out").textContent = "Nothing yet.";
+					$("stats").replaceChildren();
+					return;
 				}
+				const changed = new Uint8Array(state.n);
+				for (const p of state.pos) changed[p] = 1;
+				renderBits($("qbits"), state.q, null);
+				renderBits($("sbits"), state.s, changed);
+				$("out").textContent = state.decoded || "Encoded. Press Decode.";
+				const stats = [
+					["N", state.n],
+					["K", state.k],
+					["Dust ratio", (state.k / state.n).toFixed(3)],
+					["Changed bits", state.k],
+				];
+				$("stats").replaceChildren(...stats.map(([label, value]) => {
+					const div = document.createElement("div");
+					div.innerHTML = label + " <b>" + value + "</b>";
+					return div;
+				}));
+			}
 
-				async function fingerprint(key) {
-					var raw = await crypto.subtle.exportKey("raw", key);
-					var digest = await crypto.subtle.digest("SHA-256", raw);
-					return Array.from(new Uint8Array(digest).slice(0, 8))
-						.map(function (b) { return b.toString(16).padStart(2, "0"); })
-						.join("");
+			$("encode").addEventListener("click", () => {
+				try {
+					const { n, k } = readConfig();
+					const message = $("msg").value;
+					if (!message) throw new Error("Type a message first.");
+					const raw = enc.encode(message);
+					if (raw.length * 8 > k) throw new Error("Message needs " + raw.length * 8 + " bits. Raise K or shorten it.");
+					const q = randomBits(n);
+					const pos = randomPositions(n, k);
+					const s = q.slice();
+					const m = toBits(raw, k);
+					for (let j = 0; j < k; j++) s[pos[j]] = m[j] ^ q[pos[j]];
+					state = { n, k, q, s, pos, decoded: "" };
+					$("status").className = "status ok";
+					$("status").textContent = "Encoded " + k + " message bits into " + n + " carrier bits.";
+					render();
+				} catch (err) {
+					$("status").className = "status err";
+					$("status").textContent = err.message;
 				}
+			});
 
-				function renderAudit() {
-					els.audit.replaceChildren();
-					audit.forEach(function (item) {
-						var row = document.createElement("div");
-						var time = document.createElement("span");
-						time.className = "t";
-						time.textContent = item.time;
-						var text = document.createElement("span");
-						if (item.kind) { text.className = item.kind; }
-						text.textContent = item.message;
-						row.append(time, text);
-						els.audit.append(row);
-					});
+			$("decode").addEventListener("click", () => {
+				if (!state) {
+					$("status").className = "status err";
+					$("status").textContent = "Encode a message first.";
+					return;
 				}
+				const m = new Uint8Array(state.k);
+				for (let j = 0; j < state.k; j++) m[j] = state.s[state.pos[j]] ^ state.q[state.pos[j]];
+				state.decoded = dec.decode(fromBits(m)).replace(/\0+$/, "") || "(empty)";
+				$("status").className = "status ok";
+				$("status").textContent = "Decoded " + state.k + " bits with Q and the position key.";
+				render();
+			});
 
-				function log(message, kind) {
-					audit.unshift({
-						time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
-						message: message,
-						kind: kind || ""
-					});
-					renderAudit();
-				}
+			$("reset").addEventListener("click", () => {
+				state = null;
+				$("msg").value = "";
+				$("status").className = "status";
+				$("status").textContent = "";
+				render();
+			});
 
-				function syncButtons() {
-					var live = Boolean(state.dataKey) && !state.destroyed;
-					els.rotateBtn.disabled = !live;
-					els.decryptBtn.disabled = !live;
-					els.destroyBtn.disabled = !state.master || state.destroyed;
-					els.encryptBtn.disabled = Boolean(state.ciphertext);
-				}
+			function updateDust() {
+				const n = parseInt($("n").value, 10);
+				const k = parseInt($("k").value, 10);
+				$("dust").textContent = n > 0 && k >= 0 ? (k / n).toFixed(3) : "-";
+			}
+			$("n").addEventListener("input", updateDust);
+			$("k").addEventListener("input", updateDust);
+			updateDust();
 
-				async function newMaster() {
-					return crypto.subtle.generateKey({ name: "AES-KW", length: 256 }, true, ["wrapKey", "unwrapKey"]);
-				}
-
-				async function newDataKey() {
-					return crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
-				}
-
-				async function encryptMessage() {
-					var text = els.message.value;
-					if (!text) {
-						setStatus("Enter a message first.", "err");
-						return;
-					}
-
-					state.master = await newMaster();
-					state.dataKey = await newDataKey();
-					state.wrapped = await crypto.subtle.wrapKey("raw", state.dataKey, state.master, "AES-KW");
-					state.iv = crypto.getRandomValues(new Uint8Array(12));
-					state.ciphertext = await crypto.subtle.encrypt(
-						{ name: "AES-GCM", iv: state.iv },
-						state.dataKey,
-						enc.encode(text)
-					);
-					state.destroyed = false;
-
-					els.wrapped.value = toB64(state.wrapped);
-					els.ciphertext.value = toB64(state.ciphertext);
-					els.plaintext.value = "";
-					els.masterFp.textContent = await fingerprint(state.master);
-					els.dataFp.textContent = await fingerprint(state.dataKey);
-					els.meta.textContent = "AES-256-GCM · AES-KW · " + state.ciphertext.byteLength + " bytes ciphertext";
-
-					log("master key generated");
-					log("data key generated and wrapped");
-					log("message encrypted with AES-256-GCM", "ok");
-					setStatus("Encrypted. Rotate the master key, then decrypt again. The ciphertext will not change.", "ok");
-					syncButtons();
-				}
-
-				async function rotateMaster() {
-					if (!state.master || !state.dataKey) {
-						setStatus("Encrypt a message first.", "err");
-						return;
-					}
-
-					var oldMaster = state.master;
-					var nextMaster = await newMaster();
-					var dataKey = await crypto.subtle.unwrapKey(
-						"raw",
-						state.wrapped,
-						oldMaster,
-						"AES-KW",
-						{ name: "AES-GCM", length: 256 },
-						true,
-						["encrypt", "decrypt"]
-					);
-					var nextWrapped = await crypto.subtle.wrapKey("raw", dataKey, nextMaster, "AES-KW");
-
-					var oldRejected = false;
-					try {
-						await crypto.subtle.unwrapKey(
-							"raw",
-							nextWrapped,
-							oldMaster,
-							"AES-KW",
-							{ name: "AES-GCM", length: 256 },
-							true,
-							["encrypt", "decrypt"]
-						);
-					} catch (error) {
-						oldRejected = true;
-					}
-
-					state.master = nextMaster;
-					state.dataKey = dataKey;
-					state.wrapped = nextWrapped;
-					els.wrapped.value = toB64(nextWrapped);
-					els.masterFp.textContent = await fingerprint(nextMaster);
-					els.dataFp.textContent = await fingerprint(dataKey);
-
-					log("master rotated; data key re-wrapped");
-					log(oldRejected ? "old master rejected by the new wrapped key" : "unexpected: old master still unwraps", oldRejected ? "ok" : "err");
-					setStatus("Master rotated. The ciphertext did not change. Decrypt with the new master to prove the data key survived.", "ok");
-					syncButtons();
-				}
-
-				async function decryptMessage() {
-					if (state.destroyed || !state.dataKey || !state.ciphertext || !state.iv) {
-						setStatus("No usable key in memory. The ciphertext cannot be decrypted.", "err");
-						return;
-					}
-
-					try {
-						var plain = await crypto.subtle.decrypt(
-							{ name: "AES-GCM", iv: state.iv },
-							state.dataKey,
-							state.ciphertext
-						);
-						els.plaintext.value = dec.decode(plain);
-						log("message decrypted with the data key", "ok");
-						setStatus("Decrypted. The data key survived the master rotation.", "ok");
-					} catch (error) {
-						setStatus("Decrypt failed: " + error.message, "err");
+			document.documentElement.classList.add("js");
+			const io = new IntersectionObserver((entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) {
+						entry.target.classList.add("in");
+						io.unobserve(entry.target);
 					}
 				}
-
-				async function destroyKeys() {
-					if (!state.master) {
-						setStatus("Nothing to destroy.", "err");
-						return;
-					}
-
-					var probe = await newMaster();
-					var rejected = false;
-					try {
-						await crypto.subtle.unwrapKey(
-							"raw",
-							state.wrapped,
-							probe,
-							"AES-KW",
-							{ name: "AES-GCM", length: 256 },
-							true,
-							["encrypt", "decrypt"]
-						);
-					} catch (error) {
-						rejected = true;
-					}
-
-					state.master = null;
-					state.dataKey = null;
-					state.destroyed = true;
-					els.masterFp.textContent = "destroyed";
-					els.dataFp.textContent = "destroyed";
-					els.plaintext.value = "";
-
-					log("master and data keys destroyed");
-					log(rejected ? "a fresh master cannot unwrap the old data key" : "unexpected: fresh master unwrapped", rejected ? "ok" : "err");
-					setStatus("Keys destroyed. The ciphertext and the wrapped key remain, but no key in memory can open them.", "ok");
-					syncButtons();
-				}
-
-				function resetDemo() {
-					state.master = null;
-					state.dataKey = null;
-					state.wrapped = null;
-					state.iv = null;
-					state.ciphertext = null;
-					state.destroyed = false;
-					audit = [];
-					els.wrapped.value = "";
-					els.ciphertext.value = "";
-					els.plaintext.value = "";
-					els.masterFp.textContent = "not generated";
-					els.dataFp.textContent = "not generated";
-					els.meta.textContent = "";
-					renderAudit();
-					setStatus("");
-					syncButtons();
-				}
-
-				function guard(action) {
-					return function () {
-						action().catch(function (error) {
-							setStatus(error.message, "err");
-						});
-					};
-				}
-
-				els.encryptBtn.addEventListener("click", guard(encryptMessage));
-				els.rotateBtn.addEventListener("click", guard(rotateMaster));
-				els.decryptBtn.addEventListener("click", guard(decryptMessage));
-				els.destroyBtn.addEventListener("click", guard(destroyKeys));
-				els.resetBtn.addEventListener("click", resetDemo);
-
-				if (!window.crypto || !window.crypto.subtle) {
-					setStatus("WebCrypto is not available. Open this page over HTTPS or on localhost.", "err");
-					els.encryptBtn.disabled = true;
-				}
-
-				syncButtons();
-			})();
+			});
+			document.querySelectorAll(".reveal").forEach((el) => {
+				el.classList.add("pre");
+				io.observe(el);
+			});
 		</script>
 	</body>
 </html>

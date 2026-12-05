@@ -3,8 +3,8 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<title>QACCP · Lab · CrashiZ</title>
-		<meta name="description" content="QACCP experimental interface." />
+		<title>QACCP Transport - Lab - CrashiZ</title>
+		<meta name="description" content="QACCP transport interface." />
 		<link
 			rel="icon"
 			type="image/svg+xml"
@@ -50,7 +50,7 @@
 			.links a:hover { color: var(--text); }
 			.hero { padding: 72px 0 40px; border-bottom: 1px solid var(--border); }
 			.pixel { font: 400 clamp(28px, 5vw, 48px)/1.25 var(--pixel); color: var(--text); margin: 0; text-shadow: 3px 3px 0 #000, 4px 4px 0 #454545, 7px 7px 0 #000, 8px 8px 0 #1f1f1f; }
-			.lead { margin: 20px 0 0; max-width: 62ch; color: var(--muted); font-size: 18px; line-height: 1.7; }
+			.lead { margin: 20px 0 0; max-width: 68ch; color: var(--muted); font-size: 18px; line-height: 1.7; }
 			.lead b { color: var(--text); font-weight: 400; }
 			.lead a { color: var(--text); border-bottom: 1px solid var(--dim); }
 			.lead a:hover { border-color: var(--text); }
@@ -89,7 +89,6 @@
 			.result { width: 100%; min-height: 180px; background: #0a0a0a; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; font: 400 13px/1.6 var(--mono); resize: vertical; }
 			.meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font: 400 12px/1.4 var(--mono); color: var(--dim); }
 			.meta span { color: var(--muted); }
-			.note { margin-top: 24px; padding: 16px 0 0; border-top: 1px solid var(--border); color: var(--dim); font: 400 12px/1.7 var(--mono); }
 			footer { border-top: 1px solid var(--border); padding: 28px 0 44px; color: var(--dim); font-size: 13px; }
 			footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 			.reveal { transition: opacity 0.5s, transform 0.5s; }
@@ -108,7 +107,7 @@
 			<div class="wrap">
 				<a class="back" href="index.html" aria-label="Back to home">←</a>
 				<div class="links">
-					<a href="qaccp-keys.html">Keys demo</a>
+					<a href="qaccp-keys.html">Mechanism</a>
 					<a href="https://github.com/CrashizVok/QRNG-Anchored-Covert-Channel-Protocol-QACCP-/blob/main/PRIORITY.md" target="_blank" rel="noopener">Proof</a>
 				</div>
 			</div>
@@ -118,20 +117,16 @@
 			<div class="hero reveal pre">
 				<h1 class="pixel">QACCP</h1>
 				<p class="lead">
-					<b>Lab interface</b> for testing requests against a configured QACCP endpoint.
-					Provide an endpoint, key, and input, then run an encode or decode request.
-				</p>
-				<p class="lead" style="margin-top:12px;font-size:15px;">
-					<b>Mode 2 · stego transport.</b> The key lifecycle demo is on
-					<a href="qaccp-keys.html">Mode 1 · key lifecycle →</a>.
+					<b>Transport demo.</b> Send a message to a QACCP endpoint, which encodes it into a QRNG carrier.
+					Decode reverses the operation. <a href="qaccp-keys.html">Mechanism demo →</a>
 				</p>
 			</div>
 
 			<section class="reveal pre">
-				<p class="label">Lab</p>
+				<p class="label">Transport</p>
 				<div class="grid">
 					<div class="panel">
-						<h2>Request</h2>
+						<h2>Input</h2>
 
 						<div class="mode" role="tablist" aria-label="Mode">
 							<button type="button" class="mode-btn active" data-mode="encode" role="tab" aria-selected="true">Encode</button>
@@ -193,7 +188,7 @@
 					</div>
 
 					<div class="panel">
-						<h2>Result</h2>
+						<h2>Output</h2>
 						<textarea id="result" class="result" readonly placeholder="Response will appear here"></textarea>
 						<div class="actions">
 							<button id="copyBtn" type="button">Copy result</button>
