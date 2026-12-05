@@ -120,7 +120,7 @@
 			<div class="wrap">
 				<h1 class="pixel">QACCP</h1>
 				<p class="lead">
-					<b>How the mechanism works.</b> A message is XORed into a QRNG bit stream at positions chosen by a key.
+					<b>How the mechanism works.</b> A message is XORed into a random bit stream at positions chosen by a key.
 					Every other bit stays random. <a href="qaccp.html">Transport demo →</a>
 				</p>
 			</div>
@@ -178,7 +178,7 @@
 						<div class="stats" id="stats"></div>
 					</div>
 				</div>
-				<p class="note">The receiver needs the same Q and the same position key. If Q is public, anyone can subtract it and see the changed bits. That is the open problem in v0.1.</p>
+				<p class="note">The demo uses the browser CSPRNG for Q. The protocol calls for a QRNG source. The receiver needs the same Q and the same position key. If Q is public, anyone can subtract it and see the changed bits. That is the open problem in v0.1.</p>
 			</div>
 		</section>
 		<footer>
