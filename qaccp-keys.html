@@ -360,6 +360,15 @@
 					gap: 14px;
 				}
 			}
+
+		.bits { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 0; }
+		.bit { width: 22px; height: 28px; display: grid; place-items: center; border: 1px solid var(--border); color: var(--dim); font: 400 14px var(--mono); }
+		.bit.one { color: var(--text); }
+		.bit.changed { border-color: var(--accent); color: var(--accent); }
+		.legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 16px 0 0; font: 400 12px var(--mono); color: var(--dim); }
+		.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border: 1px solid var(--border); vertical-align: -1px; }
+		.legend .on::before { border-color: var(--accent); background: rgba(255, 212, 38, 0.15); }
+		.legend .off::before { background: var(--surface); }
 		</style>
 	</head>
 	<body>
@@ -388,6 +397,29 @@
 			</div>
 
 			<section class="reveal pre">
+				<p class="label">How it works</p>
+				<p style="max-width: 68ch; margin: 0; color: var(--muted); line-height: 1.7;">
+					The sender starts with a random bit stream Q. The key chooses positions in Q. At each chosen position, one message bit is XORed with the bit already there. Everywhere else, S stays equal to Q. The receiver needs the same Q and the same positions to reverse it.
+				</p>
+				<div class="field">
+					<label>Q</label>
+					<div class="bits" aria-label="Q bit stream"><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span></div>
+				</div>
+				<div class="field">
+					<label>S</label>
+					<div class="bits" aria-label="S bit stream with changed bits highlighted"><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one changed">1</span><span class="bit">0</span><span class="bit changed">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit changed">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit changed">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one changed">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one changed">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit">0</span><span class="bit one">1</span></div>
+				</div>
+				<div class="legend">
+					<span class="on">changed by the message</span>
+					<span class="off">unchanged</span>
+				</div>
+				<p style="margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6;">
+					Example: message "o" (01101111) at positions 1, 4, 6, 7, 10, 13, 19, 24. Six bits of S differ from Q.
+				</p>
+			</section>
+
+			<section class="reveal pre">
+				<p class="label">Try it</p>
 				<div class="grid">
 					<div class="panel">
 						<h2>Input</h2>
