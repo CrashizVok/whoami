@@ -3,22 +3,17 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<title>CrashiZ · Founder at ZeroHook · Cybersecurity Engineer</title>
+		<title>CrashiZ</title>
 		<meta
 			name="description"
-			content="Regő Botond Ronyecz (CrashiZ) is a cybersecurity engineer and the founder of ZeroHook, working in GRC, auditing and risk management. ISO/IEC 27001 Lead Auditor candidate."
+			content="Regő Botond Ronyecz (CrashiZ), cybersecurity engineer and founder of ZeroHook. GRC, audit, risk management, and the QACCP protocol."
 		/>
 		<link
 			rel="icon"
 			type="image/svg+xml"
 			href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%20color='%23ededed'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23000000'/%3E%3Cg%20transform='translate%284%2C3%29'%3E%3Cpath%20fill='currentColor'%20d='M%203%2C11%20Q%2012%2C3%2021%2C11%20L%2021%2C13%20Q%2012%2C5%203%2C13%20z'/%3E%3Cpath%20fill='currentColor'%20d='M%203%2C13%20Q%2012%2C21%2021%2C13%20L%2021%2C15%20Q%2012%2C23%203%2C15%20z'/%3E%3Cpath%20fill='currentColor'%20d='M%202.5%2C10.5%20L%201%2C9%20L%202%2C11.2%20z%20M%2021.5%2C10.5%20L%2023%2C9%20L%2022%2C11.2%20z%20M%202.5%2C15.5%20L%201%2C17%20L%202%2C14.8%20z%20M%2021.5%2C15.5%20L%2023%2C17%20L%2022%2C14.8%20z'/%3E%3Cg%20transform='translate%2812%2C12%29%20scale%280.58%29%20translate%28-12%2C-12%29'%3E%3Cpath%20fill='currentColor'%20fill-rule='evenodd'%20d='M%202.5%2C12%20C%202.5%2C7.5%207%2C5%2012%2C5%20C%2017%2C5%2021.5%2C7.5%2021.5%2C12%20C%2021.5%2C16.5%2017%2C19%2012%2C19%20C%207%2C19%202.5%2C16.5%202.5%2C12%20z%20M%2010.9%2C9.7%20A%201.1%2C1.1%200%200%201%2013.1%2C9.7%20v%204.6%20A%201.1%2C1.1%200%200%201%2010.9%2C14.3%20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"
 		/>
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Press+Start+2P&display=swap"
-			rel="stylesheet"
-		/>
+		<link rel="stylesheet" href="fonts.css" />
 		<style>
 			:root {
 				/* palette sampled from skills.sh screenshots, see design.md */
@@ -735,13 +730,28 @@
 				border-radius: var(--radius);
 				padding: 16px;
 				z-index: 20;
-				box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+				box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 			}
-			.popup[hidden] { display: none; }
-			.popup p { margin: 0; font: 400 13px/1.6 var(--mono); color: var(--muted); }
-			.popup p strong { color: var(--text); font-weight: 500; }
-			.popup-link { display: block; color: inherit; text-decoration: none; }
-			.popup-link:hover p strong { color: var(--accent); }
+			.popup[hidden] {
+				display: none;
+			}
+			.popup p {
+				margin: 0;
+				font: 400 13px/1.6 var(--mono);
+				color: var(--muted);
+			}
+			.popup p strong {
+				color: var(--text);
+				font-weight: 500;
+			}
+			.popup-link {
+				display: block;
+				color: inherit;
+				text-decoration: none;
+			}
+			.popup-link:hover p strong {
+				color: var(--accent);
+			}
 			.popup .close {
 				all: unset;
 				position: absolute;
@@ -752,9 +762,23 @@
 				font: 400 16px/1 var(--mono);
 				z-index: 2;
 			}
-			.popup .close:hover { color: var(--text); }
-			.popup-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-			.popup-ring rect { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+			.popup .close:hover {
+				color: var(--text);
+			}
+			.popup-ring {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				pointer-events: none;
+				overflow: visible;
+			}
+			.popup-ring rect {
+				fill: none;
+				stroke: var(--accent);
+				stroke-width: 2;
+				stroke-linecap: round;
+			}
 		</style>
 	</head>
 	<body>
@@ -1005,9 +1029,12 @@
 						<span class="n">0</span>
 						<div>
 							<h3><a href="qaccp-keys.html">QACCP</a> <span>lab</span></h3>
-							<p>QACCP key lifecycle and stego transport demos.</p>
+							<p>Interactive key lifecycle and stego transport demos for QACCP.</p>
 						</div>
-						<span class="when"><a href="qaccp-keys.html">Try it</a> <a href="qaccp.html">Stego</a></span>
+						<span class="when"
+							><a href="qaccp-keys.html">Try it</a>
+							<a href="qaccp.html">Stego</a></span
+						>
 					</div>
 					<div class="row" data-g="project">
 						<span class="n">0</span>
@@ -1325,10 +1352,15 @@
 		</main>
 
 		<div class="popup" id="projectPopup" hidden>
-			<svg class="popup-ring" aria-hidden="true"><rect id="projectPopupRing" x="1" y="1" rx="12" ry="12"></rect></svg>
+			<svg class="popup-ring" aria-hidden="true">
+				<rect id="projectPopupRing" x="1" y="1" rx="12" ry="12"></rect>
+			</svg>
 			<button class="close" id="projectPopupClose" type="button" aria-label="Close">×</button>
 			<a class="popup-link" href="qaccp.html">
-				<p><strong>QACCP is live.</strong><br />You can try the project now.<br />Provider: qaccp.zerohook.org</p>
+				<p>
+					<strong>QACCP is live.</strong><br />You can try the project now.<br />Provider:
+					qaccp.zerohook.org
+				</p>
 			</a>
 		</div>
 
@@ -1345,14 +1377,20 @@
 				if (popup) {
 					var storageKey = "qaccp-popup-seen";
 					var seen = false;
-					try { seen = localStorage.getItem(storageKey) === "1"; } catch (e) {}
+					try {
+						seen = localStorage.getItem(storageKey) === "1";
+					} catch (e) {}
 					function hidePopup() {
 						popup.hidden = true;
-						try { localStorage.setItem(storageKey, "1"); } catch (err) {}
+						try {
+							localStorage.setItem(storageKey, "1");
+						} catch (err) {}
 					}
 					if (!seen) {
 						popup.hidden = false;
-						try { localStorage.setItem(storageKey, "1"); } catch (e) {}
+						try {
+							localStorage.setItem(storageKey, "1");
+						} catch (e) {}
 						var duration = 5000;
 						var start = null;
 						function sizeRing() {
@@ -1375,22 +1413,29 @@
 							if (!start) start = ts;
 							var p = Math.min(1, (ts - start) / duration);
 							popupRing.style.strokeDashoffset = perim * (1 - p);
-							if (p >= 1) { hidePopup(); return; }
+							if (p >= 1) {
+								hidePopup();
+								return;
+							}
 							requestAnimationFrame(frame);
 						}
 						requestAnimationFrame(frame);
 						window.addEventListener("resize", function () {
 							if (popup.hidden) return;
-							var p2 = perim > 0 ? 1 - (parseFloat(popupRing.style.strokeDashoffset) / perim) : 0;
+							var p2 =
+								perim > 0
+									? 1 - parseFloat(popupRing.style.strokeDashoffset) / perim
+									: 0;
 							perim = sizeRing();
 							popupRing.style.strokeDashoffset = perim * (1 - p2);
 						});
 					}
-					if (popupClose) popupClose.addEventListener("click", function (e) {
-						e.preventDefault();
-						e.stopPropagation();
-						hidePopup();
-					});
+					if (popupClose)
+						popupClose.addEventListener("click", function (e) {
+							e.preventDefault();
+							e.stopPropagation();
+							hidePopup();
+						});
 				}
 				document.querySelectorAll("section").forEach(function (sec) {
 					var tabs = sec.querySelectorAll(".tabs button"),
