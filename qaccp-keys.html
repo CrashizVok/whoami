@@ -90,9 +90,6 @@
 			.audit .t { color: var(--dim); margin-right: 8px; }
 			.audit .ok { color: var(--ok); }
 			.audit .err { color: var(--danger); }
-			.note { margin-top: 24px; padding: 16px 0 0; border-top: 1px solid var(--border); color: var(--dim); font: 400 12px/1.7 var(--mono); }
-			.note a { color: var(--muted); border-bottom: 1px solid var(--border); }
-			.note a:hover { color: var(--text); border-color: var(--text); }
 			footer { border-top: 1px solid var(--border); padding: 28px 0 44px; color: var(--dim); font-size: 13px; }
 			footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 			.reveal { transition: opacity 0.5s, transform 0.5s; }
@@ -135,7 +132,7 @@
 
 						<div class="field">
 							<label for="message">Message</label>
-							<textarea id="message" placeholder="Text to encrypt">The key lifecycle is the product. The stego transport is a feature inside it.</textarea>
+							<textarea id="message" placeholder="Type a message to encrypt"></textarea>
 						</div>
 
 						<div class="actions">
@@ -178,14 +175,6 @@
 						<div class="audit" id="audit" aria-live="polite"></div>
 					</div>
 				</div>
-
-				<p class="note">
-					Browser demo only. It uses AES-256-GCM for the message and AES-KW for the data
-					key. Production adds ML-KEM-768 for key establishment, a QRNG entropy source
-					with health tests, and an ML-DSA-signed audit log with the head hash anchored
-					outside the host. Keys live in memory and disappear on refresh.
-					<a href="qaccp.html">Open the stego transport demo →</a>
-				</p>
 			</section>
 		</main>
 
